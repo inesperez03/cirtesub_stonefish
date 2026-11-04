@@ -1,21 +1,38 @@
-# Red deformable para CIRTESUB y los brazos Alpha en el tanque CIRTESU.
+# Red de net_stonefish/config/net_gripper.yaml con las pinzas Alpha de CIRTESUB.
 # Metros, kilogramos, NED del mundo de Stonefish (z hacia abajo).
-net:        {width: 6.0, height: 3.5, bar: 0.07, opening_deg: 90, twine_diameter: 0.005, twine_density: 1140}
-pose:       {x: -2.5, y_center: 0.0, z_top: 0.35}   # relinga superior; boyas 20 cm por encima, en la superficie
-frame_rope: {diameter: 0.035, density: 950}
-leads:      {spacing: 0.5, mass: 0.5}
-buoys:      {spacing: 2.0, dropper: 0.20, mass: 0.5}   # boya hueca: ~5,8 kg de empuje neto
-# Fondeo: ancla en el suelo, upstream hacia -x y outward hacia fuera en y de su esquina.
-# bottom: esquinas inferiores (con holgura); top: superiores (tensas: mantienen la red abierta a lo ancho)
-mooring:    {floor_z: 4.8, upstream: 1.0, block_height: 0.20,
-             bottom: {outward: 0.5, slack: 1.05}, top: {outward: 1.0, slack: 1.0}}
-hydro:      {cn: 1.2, ct: 0.01, added_mass: 1.0, water_density: 1000.0}
-# friction: rozamiento con el suelo; el de los robots lo define robot_contact_auto.
-solver:     {iterations: 10, contact_hardness: 0.3, margin: 0.005, damping: 0.01, friction: 0.5}
-# Agujeros aleatorios reproducibles; damage_seed del launch permite cambiar la semilla.
-damage:     {seed: 3, tears: 2, tear_min_meshes: 3, tear_max_meshes: 4, stub_fraction: 0.3, loose_fraction: 0.00}
+net:        {width: 5.0, height: 3.0, bar: 0.015, opening_deg: 90, twine_diameter: 0.0025, twine_density: 1140,
+             twine_modulus: 1.0e9, knot_diameter: 0.006, knot_stiffness: 0.05}
+pose:       {x: -1.2, y_center: 0.0, z_top: 0.0}   # relinga superior en la superficie
+# Irregularidad opcional, desactivada como en net_gripper.yaml.
+# irregular:  {angle_deg: 20, length: 0.06, scale: 0.3, seed: 1}
+frame_rope: {diameter: 0.02, density: 950, modulus: 0.5e9}
+leads:      {spacing: 0.5, mass: 1.10}   # 11 plomos: unos 10 kg en total
+# Sin boyas ni orinques, como la red nueva; el borde inferior conserva sus plomos.
+buoys:      {enabled: false, spacing: 1.0, dropper: 0.20, mass: 0.5}
+# Dos amarres superiores a las paredes laterales, sin amarres inferiores.
+mooring:    {floor_z: 4.8, wall_y: 4.0, wall_z: -0.7,
+             bottom: {to: none}, top: {to: wall, slack: 0.9}}   # amarres superiores pretensados
+hydro:      {cn: 1.2, ct: 0.01, added_mass: 1.0, water_density: 1000.0, current_grid: 0.5, viscosity: 1.0e-6}
+thruster_jets: {enabled: false, spread: 0.1}
+# CIRTESUB usa 200 Hz para la brida articulada. 15 subpasos por tick mantienen
+# el paso XPBD de 1/3000 s y los 3000 subpasos/s de la red nueva a 100 Hz x 30.
+# Aumentar solo solver.substeps no reduce el paso de los cuerpos de Bullet.
+solver:     {backend: gpu, substeps: 15, iterations: 10, contact_hardness: 0.3,
+             margin: 0.005, damping: 0.0, damping_time: 1.0e-4, friction: 0.5}
+# Sin roturas por defecto, como net_gripper.yaml; damage_seed permite cambiar la semilla.
+damage:     {seed: 3, tears: 10, tear_min_meshes: 10, tear_max_meshes: 12, stub_fraction: 0.3, loose_fraction: 0.0}
 # Sin cajas del BlueROV: calcular la envolvente de cada enlace de CIRTESUB y ambos Alpha.
 robot_contact: []
 robot_contact_auto: {enabled: true, rounding_fraction: 0.15, friction: 0.5}
+# Las piezas de la brida también interactúan con la red calculada en la GPU.
+solid_contact_auto: {enabled: true, rounding_fraction: 0.15, friction: 0.5}
+# Agarre de hilos con ambos Alpha (GPU). El agarre de la brida lo define el .scn.
+# Se conserva el margen de los Alpha; las cajas de punta y el margen del BlueROV no se aplican aquí.
+grippers:
+  - {robot: cirtesub, fingers: [rs1_130L, rs1_139L], grip_margin: 0.004, release_gap: 0.010}
+  - {robot: cirtesub, fingers: [rs1_130R, rs1_139R], grip_margin: 0.004, release_gap: 0.010}
+# La GPU calcula toda la red sin dormir baldosas.
+sleep:      {enabled: false, tile_size: 0.5, wake_radius: 1.0, sleep_radius: 1.5,
+             sleep_speed: 0.01, settle_time: 2.0, wake_shift: 0.03}
 # Resumen por segundo en stderr (velocidades, nudos en el suelo, boyas).
 diagnostics: {enabled: false}

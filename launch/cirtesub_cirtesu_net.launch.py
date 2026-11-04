@@ -90,6 +90,7 @@ def generate_launch_description():
             default_value=PathJoinSubstitution([share, 'config', 'cirtesub_net.yaml']),
             description='Configuración de la red deformable.',
         ),
+        # The articulated zip tie and Alpha contacts need Bullet's 5 ms step.
         DeclareLaunchArgument('simulation_rate', default_value='200.0'),
         DeclareLaunchArgument('window_width', default_value='800'),
         DeclareLaunchArgument('window_height', default_value='600'),
