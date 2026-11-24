@@ -6,7 +6,7 @@ pose:       {x: -1.2, y_center: 0.0, z_top: 0.0}   # relinga superior en la supe
 # Irregularidad opcional, desactivada como en net_gripper.yaml.
 # irregular:  {angle_deg: 20, length: 0.06, scale: 0.3, seed: 1}
 frame_rope: {diameter: 0.02, density: 950, modulus: 0.5e9}
-leads:      {spacing: 0.5, mass: 1.10}   # 11 plomos: unos 10 kg en total
+leads:      {spacing: 0.5, mass: 1.60}   # 11 plomos: unos 10 kg en total
 # Sin boyas ni orinques, como la red nueva; el borde inferior conserva sus plomos.
 buoys:      {enabled: false, spacing: 1.0, dropper: 0.20, mass: 0.5}
 # Dos amarres superiores a las paredes laterales, sin amarres inferiores.

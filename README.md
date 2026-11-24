@@ -1,5 +1,24 @@
 # Cámaras CIRTESUB en Stonefish
 
+## CIRTESUB con brida sin red
+
+```bash
+ros2 launch cirtesub_stonefish cirtesub_cirtesu.launch.py zip_tie:=true
+```
+
+Carga `scenarios/cirtesub_cirtesu_zip_tie.scn`: el tanque CIRTESU, CIRTESUB con
+los Alpha de física simplificada y la misma brida articulada de la escena con
+red, inicialmente sujeta en la pinza derecha. Conserva los contactos y la
+asistencia de agarre de ambas pinzas. Usa `stonefish_net_simulator` a 200 Hz
+con `net_config=none`, sin crear red, boyas, amarres ni solver de red.
+
+El argumento `zip_tie` vale `false` por defecto: sin él, o con
+`zip_tie:=false`, se mantiene la escena original `cirtesub_cirtesu_arucos.scn`
+y su simulador a 50 Hz. El launch `cirtesub_cirtesu_net.launch.py` sigue
+cargando la escena con red.
+
+## Cámaras
+
 Las variantes `scenarios/cirtesub/cirtesub_alpha.scn` y
 `scenarios/cirtesub/cirtesub_alpha_lowpoly.scn` incluyen el par estéreo y las dos
 cámaras de muñeca de `cirtesub_description`. La escena de la red incluye la
@@ -126,12 +145,14 @@ incluye la variante lowpoly y recibe los mismos sensores automáticamente.
 
 | Lado | Articulación | Tópico `geometry_msgs/WrenchStamped` | `header.frame_id` |
 | --- | --- | --- | --- |
-| Izquierdo | `alpha_left/axis_b` | `/cirtesub/sensors/alpha_left/wrench/sensed` | `cirtesub/alpha_left/standard_jaws_base_link` |
-| Derecho | `alpha_right/axis_b` | `/cirtesub/sensors/alpha_right/wrench/sensed` | `cirtesub/alpha_right/standard_jaws_base_link` |
+| Izquierdo | `alpha_left/axis_b` | `/cirtesub/sensors/alpha_left/wrench/sensed` | `cirtesub/alpha_left/ee_base_link` |
+| Derecho | `alpha_right/axis_b` | `/cirtesub/sensors/alpha_right/wrench/sensed` | `cirtesub/alpha_right/ee_base_link` |
 
 El montaje del sensor se expresa respecto a la palma hija (`rs1_124L/R`), con
-XYZ/RPY calibrados para alinear origen y ejes con `standard_jaws_base_link` en
-la pose de referencia. Se solicita una frecuencia de 100 Hz, limitada por los pasos
+XYZ/RPY calibrados para alinear origen y ejes con `ee_base_link` en
+la pose de referencia. Este frame coincide en origen y ejes con
+`standard_jaws_base_link` en el URDF; por eso se conservan los montajes numéricos
+calibrados anteriores al unificar el nombre en `ee_base_link`. Se solicita una frecuencia de 100 Hz, limitada por los pasos
 reales de la simulación, e historial de una muestra. No se añade ruido ni rango
 artificial de saturación. Los canales de fuerza son N y los de momento N·m.
 
@@ -153,6 +174,8 @@ si `force_topic` está vacío. Para tirar usando la medida izquierda, enviar
 `force_topic: /cirtesub/sensors/alpha_left/wrench/sensed` en el objetivo.
 La medida es la reacción del joint, incluyendo las cargas del gripper; no es
 una estimación aislada de la fuerza de la red ni incluye compensación de tara.
+`EstimateNetWrench` publica también en estos frames, aplicando el giro y cambio
+de origen desde su punto de contacto, y conserva su referencia de carga cero.
 
 Validación sin compilar:
 

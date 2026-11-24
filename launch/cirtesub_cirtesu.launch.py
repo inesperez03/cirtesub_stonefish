@@ -1,6 +1,7 @@
 from launch import LaunchDescription
-from launch.actions import GroupAction, IncludeLaunchDescription
-from launch.substitutions import PathJoinSubstitution
+from launch.actions import DeclareLaunchArgument, GroupAction, IncludeLaunchDescription
+from launch.conditions import IfCondition, UnlessCondition
+from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node
 from launch_ros.substitutions import FindPackageShare
 
@@ -22,6 +23,7 @@ def generate_launch_description():
                 PathJoinSubstitution([
                     FindPackageShare('stonefish_ros2'), 'launch', 'stonefish_simulator.launch.py'
                 ]),
+                condition=UnlessCondition(LaunchConfiguration('zip_tie')),
                 launch_arguments={
                     'simulation_data': PathJoinSubstitution([
                         FindPackageShare('cirtesub_stonefish'), 'data'
@@ -34,6 +36,22 @@ def generate_launch_description():
                     'window_res_y': '600',
                     'rendering_quality': 'low'
                 }.items()
+            ),
+            Node(
+                package='stonefish_net',
+                executable='stonefish_net_simulator',
+                namespace='stonefish_ros2',
+                name='stonefish_simulator',
+                output='screen',
+                condition=IfCondition(LaunchConfiguration('zip_tie')),
+                arguments=[
+                    PathJoinSubstitution([FindPackageShare('cirtesub_stonefish'), 'data']),
+                    PathJoinSubstitution([
+                        FindPackageShare('cirtesub_stonefish'), 'scenarios',
+                        'cirtesub_cirtesu_zip_tie.scn',
+                    ]),
+                    '200.0', '800', '600', 'low', 'none',
+                ],
             ),
         ]
     )
@@ -87,6 +105,10 @@ def generate_launch_description():
     )
 
     return LaunchDescription([
+        DeclareLaunchArgument(
+            'zip_tie', default_value='false',
+            description='Cargar CIRTESUB con la brida articulada y sin red.',
+        ),
         namespace_action,
         dvl_to_twist_node,
         battery_status_simulated_node,

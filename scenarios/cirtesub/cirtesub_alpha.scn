@@ -1169,7 +1169,7 @@
 			<child name="rs1_124L"/>
 			<origin rpy="0.0 0.0 0.0" xyz="0.1025 0.0 0.0"/>
 			<axis xyz="-1.0 0.0 0.0"/>
-			<limits min="0.0" max="3.22"/>
+			<limits min="0.0" max="6.10"/>
 		</joint>
 		
 		<joint name="alpha_left/axis_a1L" type="revolute">
@@ -1372,7 +1372,7 @@
 			<child name="rs1_124R"/>
 			<origin rpy="0.0 0.0 0.0" xyz="0.1025 0.0 0.0"/>
 			<axis xyz="-1.0 0.0 0.0"/>
-			<limits min="0.0" max="3.22"/>
+			<limits min="0.0" max="6.10"/>
 		</joint>
 		
 		<joint name="alpha_right/axis_a1R" type="revolute">
@@ -1443,9 +1443,10 @@
 
 
 		<!-- Six-axis wrist reaction sensors expressed in the existing URDF
-		     standard_jaws_base_link frames. Mounts align CAD/URDF at zero joints;
+		     ee_base_link frames (coincident with standard_jaws_base_link in the URDF).
+		     Mounts align CAD/URDF at zero joints;
 		     TF comes from robot_state_publisher, without changes to stonefish_ros2. -->
-		<sensor name="alpha_left/standard_jaws_base_link" rate="100.0" type="forcetorque">
+		<sensor name="alpha_left/ee_base_link" rate="100.0" type="forcetorque">
 			<noise force="0.0" torque="0.0"/>
 			<origin xyz="0.004425495401 0.001179023709 -0.008883577144" rpy="1.562015999801 -0.521993771331 1.573589011642"/>
 			<history samples="1"/>
@@ -1453,7 +1454,7 @@
 			<ros_publisher topic="/cirtesub/sensors/alpha_left/wrench/sensed"/>
 		</sensor>
 
-		<sensor name="alpha_right/standard_jaws_base_link" rate="100.0" type="forcetorque">
+		<sensor name="alpha_right/ee_base_link" rate="100.0" type="forcetorque">
 			<noise force="0.0" torque="0.0"/>
 			<origin xyz="0.005752046288 -0.000179236207 -0.002651679978" rpy="1.562015999801 -0.521993771331 1.573589011642"/>
 			<history samples="1"/>
@@ -1506,7 +1507,7 @@
 
 		<!-- Stereo mounts converted from URDF base_link using the Odometry frame.
 		     Optical rotations remain zero in URDF; preserve the existing topics. -->
-		<sensor name="stereo_left_camera/optical_frame" rate="10.0" type="camera">
+		<!-- <sensor name="stereo_left_camera/optical_frame" rate="10.0" type="camera">
 			<specs resolution_x="800" resolution_y="600" horizontal_fov="82.0"/>
 			<origin xyz="0.059999485749 -0.200000220392 -0.029999559215" rpy="-3.141585307180 0.000000000000 -1.570800000000"/>
 			<link name="Vehicle"/>
@@ -1518,11 +1519,11 @@
 			<origin xyz="-0.060000514247 -0.199999779607 -0.030000440784" rpy="-3.141585307180 0.000000000000 -1.570800000000"/>
 			<link name="Vehicle"/>
 			<ros_publisher topic="/cirtesub/stonefish/right_camera"/>
-		</sensor>
+		</sensor> -->
 
 		<!-- Palm-relative mounts calibrated against URDF at B=C=D=E=0.
 		     Residual CAD/URDF differences remain during motion; see README.md. -->
-		<sensor name="wrist_left_camera/optical_frame" rate="10.0" type="camera">
+		<!-- <sensor name="wrist_left_camera/optical_frame" rate="10.0" type="camera">
 			<specs resolution_x="800" resolution_y="600" horizontal_fov="82.0"/>
 			<origin xyz="-0.045694032136 0.044599459529 0.015666345718" rpy="1.562015999801 -0.521993771331 1.573589011642"/>
 			<link name="rs1_124L"/>
@@ -1534,7 +1535,7 @@
 			<origin xyz="-0.044367481249 0.043241199614 0.021898242885" rpy="1.562015999801 -0.521993771331 1.573589011642"/>
 			<link name="rs1_124R"/>
 			<ros_publisher topic="/cirtesub/stonefish/wrist_right_camera"/>
-		</sensor>
+		</sensor> -->
 
         <world_transform xyz="1.0 1.0 1.0" rpy="0.0 3.14 0.0"/>
 

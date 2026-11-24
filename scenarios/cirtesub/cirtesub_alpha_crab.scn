@@ -1052,7 +1052,7 @@
 			<child name="rs1_124L"/>
 			<origin rpy="0.0 0.0 0.0" xyz="0.1025 0.0 0.0"/>
 			<axis xyz="1.0 0.0 0.0"/>
-			<limits min="0.0" max="3.22"/>
+			<limits min="0.0" max="6.10"/>
 		</joint>
 		
 		 <joint name="alpha_left/axis_a1L" type="revolute">
@@ -1258,7 +1258,7 @@
 			<child name="rs1_124R"/>
 			<origin rpy="0.0 0.0 0.0" xyz="0.1025 0.0 0.0"/>
 			<axis xyz="1.0 0.0 0.0"/>
-			<limits min="0.0" max="3.22"/>
+			<limits min="0.0" max="6.10"/>
 		</joint>
 		
 		<joint name="alpha_right/axis_a1R" type="revolute">

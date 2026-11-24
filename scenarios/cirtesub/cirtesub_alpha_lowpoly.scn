@@ -1178,7 +1178,7 @@
 			<child name="rs1_124L"/>
 			<origin rpy="0.0 0.0 0.0" xyz="0.1025 0.0 0.0"/>
 			<axis xyz="-1.0 0.0 0.0"/>
-			<limits min="0.0" max="3.22"/>
+			<limits min="0.0" max="6.10"/>
 		</joint>
 
 		<joint name="alpha_left/axis_a1L" type="revolute">
@@ -1389,7 +1389,7 @@
 			<child name="rs1_124R"/>
 			<origin rpy="0.0 0.0 0.0" xyz="0.1025 0.0 0.0"/>
 			<axis xyz="-1.0 0.0 0.0"/>
-			<limits min="0.0" max="3.22"/>
+			<limits min="0.0" max="6.10"/>
 		</joint>
 
 		<joint name="alpha_right/axis_a1R" type="revolute">
@@ -1460,9 +1460,10 @@
 
 
 		<!-- Six-axis wrist reaction sensors expressed in the existing URDF
-		     standard_jaws_base_link frames. Mounts align CAD/URDF at zero joints;
+		     ee_base_link frames (coincident with standard_jaws_base_link in the URDF).
+		     Mounts align CAD/URDF at zero joints;
 		     TF comes from robot_state_publisher, without changes to stonefish_ros2. -->
-		<sensor name="alpha_left/standard_jaws_base_link" rate="100.0" type="forcetorque">
+		<sensor name="alpha_left/ee_base_link" rate="100.0" type="forcetorque">
 			<noise force="0.0" torque="0.0"/>
 			<origin xyz="0.004425495401 0.001179023709 -0.008883577144" rpy="1.562015999801 -0.521993771331 1.573589011642"/>
 			<history samples="1"/>
@@ -1470,7 +1471,7 @@
 			<ros_publisher topic="/cirtesub/sensors/alpha_left/wrench/sensed"/>
 		</sensor>
 
-		<sensor name="alpha_right/standard_jaws_base_link" rate="100.0" type="forcetorque">
+		<sensor name="alpha_right/ee_base_link" rate="100.0" type="forcetorque">
 			<noise force="0.0" torque="0.0"/>
 			<origin xyz="0.005752046288 -0.000179236207 -0.002651679978" rpy="1.562015999801 -0.521993771331 1.573589011642"/>
 			<history samples="1"/>

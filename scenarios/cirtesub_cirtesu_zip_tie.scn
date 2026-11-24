@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<!-- CIRTESUB y los Alpha con la brida articulada, sin red.
+     Usar stonefish_net_simulator con net_config=none a 200 Hz. -->
+<scenario>
+    <include file="$(find cirtesub_stonefish)/scenarios/cirtesub_cirtesu_arucos_lowpoly.scn"/>
+
+    <looks>
+        <look name="zip_tie_red" rgb="1.0 0.0 0.0" roughness="0.6"/>
+        <look name="zip_tie_white" rgb="0.917647 0.917647 0.917647" roughness="0.6"/>
+    </looks>
+
+    <!-- Contacto de ambos grippers con los sólidos de la escena y la brida.
+         Par limitado por dedo (Nm); radio efectivo del apoyo en metros. -->
+    <gripper_contact robot="cirtesub" static_friction="1.5" dynamic_friction="1.0"
+                     max_torque="50.0" patch_radius="0.004" hold_preload="0.015">
+        <finger link="rs1_130L" servo="Servo6L" close_sign="1"/>
+        <finger link="rs1_139L" servo="Servo5L" close_sign="-1"/>
+        <finger link="rs1_130R" servo="Servo6R" close_sign="1"/>
+        <finger link="rs1_139R" servo="Servo5R" close_sign="-1"/>
+    </gripper_contact>
+
+    <!-- Extensión de stonefish_net_simulator. Malla ziptie de 60 cm, sin escalar.
+         grasp_from_tip selecciona un punto blanco a 20 cm de la punta libre.
+         grasp_xyz situa ese punto en rs1_124R; la tira cruza de lado la palma.
+         Esfuerzo en Nm, holgura en m,
+         preload en rad; grasp_assist permite sujetarla por software hasta abrir.
+         segments: 6 o 24 (variantes incluidas). stiffness_scale: 1.0 original,
+         1.5 un 50% mas de rigidez del material. thin_bending_scale multiplica solo
+         la flexion del eje delgado; 1.0 conserva su rigidez y 10.0 la multiplica
+         por diez. damping_ratio controla la vibracion. -->
+    <zip_tie asset="zip_tie/articulated_{segments}/asset.json" segments="6" stiffness_scale="1.5"
+             thin_bending_scale="10.0"
+             robot="cirtesub" palm="rs1_124R"
+             finger_a="rs1_130R" servo_a="Servo6R" open_a="-0.5" closed_a="0.125"
+             finger_b="rs1_139R" servo_b="Servo5R" open_b="0.5" closed_b="-0.125"
+             grasp_from_tip="0.20" grasp_xyz="0.077 0 0" grasp_rpy="1.570796326795 0 0"
+             grasp_torque="0.4" grasp_clearance="0.00005" grasp_preload="0.015"
+             young_modulus="1000000000" poisson_ratio="0.4" damping_ratio="0.9"
+             density="1140" static_friction="1.5" dynamic_friction="1.5">
+        <!-- Solo para la brida: captura geometrica sin exigir fuerzas de contacto.
+             Distancias en m; min_closure es fraccion del recorrido, release_angle en rad. -->
+        <grasp_assist enabled="true" initial_grasp="true" max_force="100" max_torque="2" erp="0.1"
+                      max_distance="0.01" min_closure="0.2" release_angle="0.03"
+                      capture_xyz="0.077 0 0" capture_half_extents="0.045 0.025 0.035">
+            <gripper palm="rs1_124R" finger_a="rs1_130R" servo_a="Servo6R"
+                     finger_b="rs1_139R" servo_b="Servo5R"
+                     open_a="-0.5" closed_a="0.125" open_b="0.5" closed_b="-0.125"/>
+            <gripper palm="rs1_124L" finger_a="rs1_130L" servo_a="Servo6L"
+                     finger_b="rs1_139L" servo_b="Servo5L"
+                     open_a="-0.5" closed_a="0.125" open_b="0.5" closed_b="-0.125"/>
+        </grasp_assist>
+    </zip_tie>
+</scenario>
