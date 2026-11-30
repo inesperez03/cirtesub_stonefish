@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<!-- CIRTESUB y los Alpha con la brida XPBD para inserción bimanual, sin red.
+     La pinza izquierda sujeta la cabeza por su origen y la derecha sujeta la tira a 10 cm de la punta.
+     Los agarres siguen a las palmas; al tensarse la tira, la fuerza tira de ambas pinzas.
+     Usar cirtesub_cirtesu_zip_tie_pbd_bimanual_insertion.launch.py a 200 Hz. -->
+<scenario>
+    <include file="$(find cirtesub_stonefish)/scenarios/cirtesub_cirtesu_arucos_lowpoly.scn"/>
+
+    <looks>
+        <look name="zip_tie_red" rgb="1.0 0.0 0.0" roughness="0.6"/>
+        <look name="zip_tie_white" rgb="0.917647 0.917647 0.917647" roughness="0.6"/>
+    </looks>
+
+    <!-- Los 9 mm en Z centran cada agarre entre las mordazas en su posición inicial.
+         La tira sale hacia la derecha y la punta continúa por fuera de la pinza.
+         Tensión en Float64MultiArray [exceso de cuerda (m), fuerza aplicada (N)].
+         Cabeza y punta en sus respectivas herramientas; marcadores en la herramienta derecha.
+         clamp_neighbors cuenta las partículas vecinas sujetas a cada lado del agarre derecho. -->
+    <zip_tie_pbd_bimanual asset="zip_tie/articulated_{segments}/asset.json" segments="24"
+                         robot="cirtesub" head_palm="rs1_124L" tip_palm="rs1_124R"
+                         head_grasp_xyz="0.077 0 0.009" head_grasp_rpy="-3.134590637929 1.263507911537 -1.570796326795"
+                         grasp_from_tip="0.10"
+                         tip_grasp_xyz="0.077 0 0.009" tip_grasp_rpy="0.003443916843 -1.405027553449 1.570796326795"
+                         stiffness_scale="1.5" thin_bending_scale="10.0"
+                         young_modulus="1000000000" density="1140"
+                         substeps="4" iterations="2" clamp_neighbors="1"
+                         head_tool_frame="cirtesub/alpha_left/standard_jaws_tool"
+                         tip_tool_frame="cirtesub/alpha_right/standard_jaws_tool"
+                         tool_xyz="0.04 0 0" tool_rpy="1.570796326795 0 0"
+                         topic="/cirtesub/brida/tip_pose" head_topic="/cirtesub/brida/head_pose"
+                         tension_topic="/cirtesub/brida/tension"
+                         markers_topic="/cirtesub/brida/markers" marker_rate="30"
+                         tension_stiffness="2000" tension_damping="20" max_tension="60" tension_warn="40"/>
+</scenario>

@@ -171,3 +171,30 @@ Las variantes corregidas de 6 y 24 se han comprobado con el ejecutable existente
 arranque, confirmación del agarre y 100 pasos a 200 Hz, conservando posiciones
 y velocidades válidas del robot. Esta prueba corta no evalúa manipulaciones
 prolongadas ni garantiza la retención de la brida bajo cualquier movimiento.
+
+## Inserción bimanual con la brida XPBD
+
+`cirtesub_cirtesu_zip_tie_pbd_bimanual_insertion.launch.py` carga la escena
+`cirtesub_cirtesu_zip_tie_pbd_bimanual_insertion.scn`. La pinza izquierda fija
+la cabeza y el soporte. La derecha fija la tira a 10 cm de la punta libre.
+Los agarres siguen a las palmas mediante sujeciones cinemáticas. Con los servos
+en su posición inicial, la cuerda entre los extremos interiores de las
+sujeciones mide 0,378 m y el arco mide 0,445 m. La flexión conserva los
+parámetros de la escena XPBD de una pinza.
+
+Cuando la cuerda excede el arco libre, el actuador aplica fuerzas opuestas
+entre los puntos de agarre. La rigidez es de 2000 N/m, el amortiguamiento
+durante la separación de 20 N·s/m y el límite de 60 N. A partir de 40 N se
+avisa como máximo una vez cada dos segundos. La tira tensa se dibuja recta y
+roja. Si las palmas superan la longitud disponible, la separación adicional
+aparece en los bordes del tramo libre y las mallas conservan su longitud.
+
+- `/cirtesub/brida/tip_pose` publica `PoseStamped` en
+  `cirtesub/alpha_right/standard_jaws_tool`, con el giro local de 180° en X.
+- `/cirtesub/brida/head_pose` publica `PoseStamped` en
+  `cirtesub/alpha_left/standard_jaws_tool`, con los ejes del asset.
+- `/cirtesub/brida/tension` publica `std_msgs/msg/Float64MultiArray` con
+  `data = [exceso_m, fuerza_N]` del último paso de Bullet. El exceso es la
+  cuerda menos el arco libre.
+- `/cirtesub/brida/markers` publica `MarkerArray` en la herramienta derecha,
+  con la tira, sus extremos y una esfera en cada agarre.
