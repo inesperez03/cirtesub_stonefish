@@ -4,6 +4,7 @@ from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
 from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node
+from launch_ros.parameter_descriptions import ParameterValue
 from launch_ros.substitutions import FindPackageShare
 
 
@@ -16,6 +17,7 @@ def generate_launch_description():
         namespace='stonefish_ros2',
         name='stonefish_simulator',
         output='screen',
+        parameters=[{'headless': ParameterValue(LaunchConfiguration('headless'), value_type=bool)}],
         arguments=[
             LaunchConfiguration('simulation_data'),
             LaunchConfiguration('scenario'),
@@ -92,6 +94,10 @@ def generate_launch_description():
         ),
         # The articulated zip tie and Alpha contacts need Bullet's 5 ms step.
         DeclareLaunchArgument('simulation_rate', default_value='200.0'),
+        DeclareLaunchArgument(
+            'headless', default_value='false', choices=['true', 'false'],
+            description='Ejecuta la física sin renderizar la escena ni los sensores visuales.',
+        ),
         DeclareLaunchArgument('window_width', default_value='800'),
         DeclareLaunchArgument('window_height', default_value='600'),
         DeclareLaunchArgument(
