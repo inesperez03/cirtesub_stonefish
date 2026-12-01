@@ -76,7 +76,7 @@ class ZipTiePbdBimanualSceneTest(unittest.TestCase):
         right_exit = apply(self.right, (right_inner * ds - grasp_arc) * self.axis)
         chord = np.linalg.norm(right_exit - left_exit)
         arc = (right_inner - 1) * ds
-        self.assertAlmostEqual(chord, 0.377847, places=6)
+        self.assertAlmostEqual(chord, 0.409947, places=6)
         self.assertAlmostEqual(arc, 0.444855, places=6)
         self.assertLess(chord, arc)
 
@@ -100,8 +100,13 @@ class ZipTiePbdBimanualSceneTest(unittest.TestCase):
     def test_strip_and_free_tail_point_from_left_to_right(self):
         chord = self.right[:3, 3] - self.head[:3, 3]
         direction = chord / np.linalg.norm(chord)
-        for grasp in (self.head, self.right):
-            self.assertGreater((grasp[:3, :3] @ self.axis).dot(direction), 0.95)
+        # La tira sale de la pinza derecha hacia fuera, en la dirección de la cuerda.
+        self.assertGreater((self.right[:3, :3] @ self.axis).dot(direction), 0.95)
+        # La cabeza va girada 90 grados sobre el X de la palma izquierda (eje de axis_b): la tira sale de ella
+        # perpendicular a la cuerda y perpendicular al X de la palma.
+        head_axis = self.head[:3, :3] @ self.axis
+        self.assertLess(abs(head_axis.dot(direction)), 0.05)
+        self.assertLess(abs(head_axis.dot(self.palms[0][:3, 0])), 0.05)
         # En la palma derecha la punta sale por el lateral positivo de las mordazas.
         tail = apply(self.grasps[1], self.from_tip * self.axis)
         self.assertGreater(tail[1], 0.08)
