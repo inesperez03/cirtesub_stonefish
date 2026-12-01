@@ -34,7 +34,7 @@
                          tip_tool_frame="cirtesub/alpha_right/standard_jaws_tool"
                          tool_xyz="0.0425 0 0.0007" tool_rpy="2.0966 0 0"
                          topic="/cirtesub/brida/tip_pose" head_topic="/cirtesub/brida/head_pose"
-                         insertion_topic="/cirtesub/brida/head_insertion_pose"
+                         insertion_topic="/cirtesub/brida/head_insertion_pose" insertion_rpy="1.570796326795 0 0"
                          tension_topic="/cirtesub/brida/tension"
                          markers_topic="/cirtesub/brida/markers" marker_rate="30"
                          tension_stiffness="2000" tension_damping="20" max_tension="60" tension_warn="40"/>
