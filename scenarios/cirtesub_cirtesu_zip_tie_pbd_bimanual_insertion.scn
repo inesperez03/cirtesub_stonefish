@@ -12,15 +12,16 @@
     </looks>
 
     <!-- Los 9 mm en Z centran cada agarre entre las mordazas en su posición inicial.
-         La tira sale hacia la derecha y la punta continúa por fuera de la pinza.
+         La tira sale hacia la derecha y la punta continúa por fuera de la pinza; ambos agarres van girados
+         90 grados sobre el eje Z (largo) de la brida.
          Tensión en Float64MultiArray [exceso de cuerda (m), fuerza aplicada (N)].
          Cabeza y punta en sus respectivas herramientas; marcadores en la herramienta derecha.
          clamp_neighbors cuenta las partículas vecinas sujetas a cada lado del agarre derecho. -->
     <zip_tie_pbd_bimanual asset="zip_tie/articulated_{segments}/asset.json" segments="24"
                          robot="cirtesub" head_palm="rs1_124L" tip_palm="rs1_124R"
-                         head_grasp_xyz="0.077 0 0.009" head_grasp_rpy="-3.134590637929 1.263507911537 -1.570796326795"
+                         head_grasp_xyz="0.077 0 0.009" head_grasp_rpy="1.878077674490 0.002117920259 3.134918621548"
                          grasp_from_tip="0.10"
-                         tip_grasp_xyz="0.077 0 0.009" tip_grasp_rpy="0.003443916843 -1.405027553449 1.570796326795"
+                         tip_grasp_xyz="0.077 0 0.009" tip_grasp_rpy="-1.405028518593 -0.000568281742 -3.138195946313"
                          stiffness_scale="1.5" thin_bending_scale="10.0"
                          young_modulus="1000000000" density="1140"
                          substeps="4" iterations="2" clamp_neighbors="1"
