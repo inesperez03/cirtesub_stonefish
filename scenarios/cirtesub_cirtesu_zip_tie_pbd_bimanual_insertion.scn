@@ -17,6 +17,8 @@
          izquierda (el de axis_b, que coincide con el X de la brida).
          Tensión en Float64MultiArray [exceso de cuerda (m), fuerza aplicada (N)].
          Cabeza y punta en sus respectivas herramientas; marcadores en la herramienta derecha.
+         tool_xyz/tool_rpy: palma de Stonefish (rs1_124) -> standard_jaws_tool del URDF, ajustado comparando ambas
+         cinemáticas (el URDF gira 120 grados en el origen de axis_b; Stonefish lo lleva en la malla de la palma).
          clamp_neighbors cuenta las partículas vecinas sujetas a cada lado del agarre derecho. -->
     <zip_tie_pbd_bimanual asset="zip_tie/articulated_{segments}/asset.json" segments="24"
                          robot="cirtesub" head_palm="rs1_124L" tip_palm="rs1_124R"
@@ -28,7 +30,7 @@
                          substeps="4" iterations="2" clamp_neighbors="1"
                          head_tool_frame="cirtesub/alpha_left/standard_jaws_tool"
                          tip_tool_frame="cirtesub/alpha_right/standard_jaws_tool"
-                         tool_xyz="0.04 0 0" tool_rpy="1.570796326795 0 0"
+                         tool_xyz="0.0425 0 0.0007" tool_rpy="2.0966 0 0"
                          topic="/cirtesub/brida/tip_pose" head_topic="/cirtesub/brida/head_pose"
                          tension_topic="/cirtesub/brida/tension"
                          markers_topic="/cirtesub/brida/markers" marker_rate="30"
