@@ -19,6 +19,8 @@
          Cabeza y punta en sus respectivas herramientas; marcadores en la herramienta derecha.
          tool_xyz/tool_rpy: palma de Stonefish (rs1_124) -> standard_jaws_tool del URDF, ajustado comparando ambas
          cinemáticas (el URDF gira 120 grados en el origen de axis_b; Stonefish lo lleva en la malla de la palma).
+         head_insertion_pose: centro de la ranura de la cabeza, con Z en el sentido de inserción y X a lo ancho de la
+         tira (mismo convenio que tip_pose), en la herramienta izquierda; insertion_xyz/insertion_rpy la mueven.
          clamp_neighbors cuenta las partículas vecinas sujetas a cada lado del agarre derecho. -->
     <zip_tie_pbd_bimanual asset="zip_tie/articulated_{segments}/asset.json" segments="24"
                          robot="cirtesub" head_palm="rs1_124L" tip_palm="rs1_124R"
@@ -32,6 +34,7 @@
                          tip_tool_frame="cirtesub/alpha_right/standard_jaws_tool"
                          tool_xyz="0.0425 0 0.0007" tool_rpy="2.0966 0 0"
                          topic="/cirtesub/brida/tip_pose" head_topic="/cirtesub/brida/head_pose"
+                         insertion_topic="/cirtesub/brida/head_insertion_pose"
                          tension_topic="/cirtesub/brida/tension"
                          markers_topic="/cirtesub/brida/markers" marker_rate="30"
                          tension_stiffness="2000" tension_damping="20" max_tension="60" tension_warn="40"/>
